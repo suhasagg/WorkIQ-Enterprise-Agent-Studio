@@ -290,3 +290,83 @@ This project grew out of a small Work IQ MCP workplace-agent prototype. Its ten-
 
 Work IQ and Microsoft 365 are Microsoft products. This is an independent project and is not affiliated with or
 endorsed by Microsoft.
+
+## Microsoft / Azure engineering — repository-specific visual gallery
+
+**Microsoft 365-inspired governed agent studio.** Reuse Next.js UI, FastAPI, native LangGraph supervisor and three subgraphs, AsyncPostgresSaver, MCP SDK gateway, pgvector hybrid RAG and approval interrupts.
+
+Independent proposed adaptations; no claim of live Microsoft integration, internal architecture, certification or measured results.
+
+### 01. Studio command-center execution
+
+![WorkIQ-Enterprise-Agent-Studio: Studio command-center execution](docs/graphics/microsoft-azure/01-studio-command-center-execution.svg)
+
+**Concept and step-by-step workflow:** Show inspectable plan and task status, run eligible specialist subgraphs, retrieve authorized evidence via MCP and validate result before UI completion.
+
+**Diagram reading guide:** Employee goal → Supervisor plan; Supervisor plan → Three specialist subgraphs; Three specialist subgraphs → MCP gateway; MCP gateway → Cited result and UI. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse existing UI/run API and graph; introduce Work IQ-specific adapters and state metadata while preserving sandbox/local tools.
+
+**Expected outputs, failure handling and validation:** Missing required result remains visibly incomplete; no unsupported enterprise facts.
+
+### 02. Microsoft 365 context retrieval
+
+![WorkIQ-Enterprise-Agent-Studio: Microsoft 365 context retrieval](docs/graphics/microsoft-azure/02-microsoft-365-context-retrieval.svg)
+
+**Concept and step-by-step workflow:** Read only relevant permitted context, synchronize independent tasks and build cited meeting or work briefing. Avoid excessive mailbox or file access.
+
+**Diagram reading guide:** Scoped employee goal → Mail and calendar; Scoped employee goal → Files and meetings; Mail and calendar → Permission-aware join; Files and meetings → Permission-aware join; Permission-aware join → Briefing. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse MCP client and capability gateway; register approved Work IQ operations with resource schema checks and tenant identity.
+
+**Expected outputs, failure handling and validation:** Denied or unavailable resource is flagged; no cross-user content leak.
+
+### 03. Knowledge ingestion and ACL retrieval
+
+![WorkIQ-Enterprise-Agent-Studio: Knowledge ingestion and ACL retrieval](docs/graphics/microsoft-azure/03-knowledge-ingestion-and-acl-retrieval.svg)
+
+**Concept and step-by-step workflow:** Ingest allowed PDF/Markdown/text with version/source metadata, rank only accessible chunks and verify citations; recheck ACL after retrieval if required.
+
+**Diagram reading guide:** Approved document → Parse and chunk; Parse and chunk → pgvector and lexical index; pgvector and lexical index → Role filter; Role filter → Cited answer. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse local hybrid retrieval and role filter; optionally integrate Azure AI Search as separate provider and preserve ACL contract.
+
+**Expected outputs, failure handling and validation:** Test revoked document access and stale index; no unauthorized chunk in model input.
+
+### 04. Approval sheet and durable resume
+
+![WorkIQ-Enterprise-Agent-Studio: Approval sheet and durable resume](docs/graphics/microsoft-azure/04-approval-sheet-and-durable-resume.svg)
+
+**Concept and step-by-step workflow:** Display exact recipient, resource and effect, checkpoint at interrupt, verify reviewer and payload on resume, execute once and reconcile.
+
+**Diagram reading guide:** Write proposal → Exact payload preview; Exact payload preview → LangGraph interrupt; LangGraph interrupt → PostgreSQL checkpoint; PostgreSQL checkpoint → Resume reviewed action. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse approval UI and AsyncPostgresSaver; configure approved Work IQ write only after scope and idempotency tests.
+
+**Expected outputs, failure handling and validation:** Restart retains pending approval; changed payload requires fresh review.
+
+### 05. Studio evaluation and operational trace
+
+![WorkIQ-Enterprise-Agent-Studio: Studio evaluation and operational trace](docs/graphics/microsoft-azure/05-studio-evaluation-and-operational-trace.svg)
+
+**Concept and step-by-step workflow:** Correlate trace and task statuses, evaluate retrieval/citation and action safety separately, show failed or denied steps explicitly.
+
+**Diagram reading guide:** Run ID → Graph spans; Run ID → Tool and policy spans; Graph spans → Evaluation results; Tool and policy spans → Evaluation results; Evaluation results → Command center metrics. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse existing audit/evaluation screens; add redacted Application Insights export and tenant-scoped trace access.
+
+**Expected outputs, failure handling and validation:** Test missing span and denied operation; no invented uptime or usage metrics.
+
+### 06. Tenant deployment and identity
+
+![WorkIQ-Enterprise-Agent-Studio: Tenant deployment and identity](docs/graphics/microsoft-azure/06-tenant-deployment-and-identity.svg)
+
+**Concept and step-by-step workflow:** Authenticate employee, map effective tenant and permissions, restrict tool discovery and execution, broker secrets outside model.
+
+**Diagram reading guide:** Entra sign-in → Tenant and role mapping; Tenant and role mapping → Scoped MCP capability; Scoped MCP capability → Managed secret boundary; Managed secret boundary → Audit. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Extend current role model with Entra identity and approved Microsoft 365 permissions; deploy staging first.
+
+**Expected outputs, failure handling and validation:** Wrong tenant, expired grant and unsupported Work IQ resource deny; no real tenant access claimed.
+
+References: [Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/overview) · [Toolbox](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/tool-catalog) · [Work IQ MCP](https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/overview).
